@@ -1,0 +1,21 @@
+@use "variables" as *;
+// @use 'mixins' as *;
+@use "components/icon-button" as *;
+@use "components/header" as *;
+@use "components/page-title" as *;
+@use "components/tabs" as *;
+@use "components/slidebar" as *;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: $color-bg-gray;
+}
+
+.container {
+  max-width: $container-width;
+  padding: 0 $container-padding;
+  margin: 0 auto;
+}

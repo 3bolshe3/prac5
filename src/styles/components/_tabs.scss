@@ -1,0 +1,29 @@
+@use "../variables" as *;
+
+.hero {
+  &__tab--menu {
+    display: flex;
+    gap: 15px;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 8px;
+
+    scrollbar-width: none;
+  }
+
+  &__tab--btn {
+    flex-shrink: 0;
+    font-size: 1rem;
+    color: #7e7e7e;
+    background: transparent;
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .active {
+    border-color: $color-accent;
+    background-color: $color-bg;
+  }
+}

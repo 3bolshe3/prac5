@@ -1,0 +1,21 @@
+@use "../variables" as *;
+
+.button {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 100%;
+  background-color: $pink;
+  cursor: pointer;
+
+  img {
+    display: block;
+    width: 40px;
+    height: 40px;
+  }
+}
