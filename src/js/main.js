@@ -1,20 +1,45 @@
+import "swiper/css";
+import "swiper/css/pagination";
+
 import "../styles/main.scss";
 
-import "swiper/css";
-import "swiper/css/navigation";
-
 import Swiper from "swiper";
-import { Navigation } from "swiper/modules";
+import { A11y, Pagination } from "swiper/modules";
 
-new Swiper(".swiper", {
-  modules: [Navigation],
-  loop: true,
-  slidesPerView: 1,
-  navigation: {
-    nextEl: ".swiper-button-next",
-    prevEl: ".swiper-button-prev",
-  },
+const brands = document.querySelector(".brands");
+const brandsToggle = document.querySelector(".brands__toggle");
+const mobileScreen = window.matchMedia("(max-width: 767px)");
+let brandsSwiper;
+
+brandsToggle.addEventListener("click", () => {
+  const isExpanded = brands.classList.toggle("brands--expanded");
+
+  brandsToggle.textContent = isExpanded ? "Скрыть" : "Показать все";
+  brandsToggle.setAttribute("aria-expanded", isExpanded);
 });
+
+function updateBrandsSwiper() {
+  if (mobileScreen.matches && !brandsSwiper) {
+    brandsSwiper = new Swiper(".brands__slider", {
+      modules: [A11y, Pagination],
+      slidesPerView: "auto",
+      spaceBetween: 16,
+      slidesOffsetAfter: 16,
+      pagination: {
+        el: ".brands__pagination",
+        clickable: true,
+      },
+    });
+  }
+
+  if (!mobileScreen.matches && brandsSwiper) {
+    brandsSwiper.destroy(true, true);
+    brandsSwiper = undefined;
+  }
+}
+
+updateBrandsSwiper();
+mobileScreen.addEventListener("change", updateBrandsSwiper);
 
 const menuBtn = document.querySelector(".header__menu");
 const closeBtn = document.querySelector(".sidebar__close");
