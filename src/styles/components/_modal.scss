@@ -1,0 +1,90 @@
+@use "../variables" as *;
+
+.modal {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: none;
+
+  &--open {
+    display: block;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.9);
+  }
+
+  &__window {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(440px, 100%);
+    min-height: 100%;
+    padding: 40px 32px;
+    background: $color-bg;
+    box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+  }
+
+  &__close {
+    margin-bottom: 32px;
+  }
+
+  &__title {
+    margin: 0 0 16px;
+    color: $color-text;
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  &__text {
+    margin: 0 0 24px;
+    color: #7e7e82;
+    line-height: 20px;
+  }
+
+  &__form {
+    display: grid;
+    gap: 16px;
+  }
+
+  &__label {
+    display: grid;
+    gap: 6px;
+    color: #7e7e82;
+    font-size: 13px;
+  }
+
+  &__input {
+    width: 100%;
+    border: 1px solid #eaeaea;
+    border-radius: 6px;
+    padding: 12px 14px;
+    color: $color-text;
+    font: inherit;
+    outline: none;
+
+    &:focus {
+      border-color: $pink;
+    }
+
+    &--textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+  }
+
+  &__submit {
+    justify-self: start;
+    margin-top: 8px;
+    padding: 12px 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .modal__window {
+    width: 100%;
+    padding: 24px 16px;
+  }
+}

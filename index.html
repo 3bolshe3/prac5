@@ -20,12 +20,12 @@
               </div>
               <div class="header__actions">
                 <div class="header__contacts">
-                    <a class="button header__action" href="tel:+79149999999" aria-label="Позвонить">
+                    <button class="button header__action" type="button" data-modal-open="call" aria-label="Позвонить">
                         <img src="/src/assets/svg/call.svg" alt="">
-                    </a>
-                    <a class="button header__action" href="#" aria-label="Написать сообщение">
+                    </button>
+                    <button class="button header__action" type="button" data-modal-open="feedback" aria-label="Написать сообщение">
                         <img src="/src/assets/svg/chat.svg" alt="">
-                    </a>
+                    </button>
                     <a class="button header__action" href="#" aria-label="Профиль">
                         <img src="/src/assets/svg/profile.svg" alt="">
                     </a>
@@ -195,7 +195,79 @@
               </button>
             </div>
           </section>
+
+          <section class="prices" id="prices" aria-labelledby="prices-title">
+            <div class="container">
+              <h2 class="prices__title" id="prices-title">Цены на услуги</h2>
+              <div class="prices__table" role="table" aria-label="Цены на ремонтные услуги">
+                <div class="prices__header" role="row">
+                  <span role="columnheader">Ремонтные услуги</span>
+                  <span role="columnheader">Цена</span>
+                  <span role="columnheader">Срок</span>
+                  <span aria-hidden="true"></span>
+                </div>
+                <ul class="prices__list">
+                  <li class="prices__item" role="row">
+                    <span class="prices__name" role="cell">Диагностика</span>
+                    <span class="prices__value" role="cell">Бесплатно</span>
+                    <span class="prices__term" role="cell">30 мин</span>
+                    <button class="prices__button" type="button" data-modal-open="call">Заказать</button>
+                  </li>
+                  <li class="prices__item" role="row">
+                    <span class="prices__name" role="cell">Замена экрана</span>
+                    <span class="prices__value" role="cell">от 1 000 ₽</span>
+                    <span class="prices__term" role="cell">от 1 дня</span>
+                    <button class="prices__button" type="button" data-modal-open="call">Заказать</button>
+                  </li>
+                  <li class="prices__item" role="row">
+                    <span class="prices__name" role="cell">Чистка системы охлаждения</span>
+                    <span class="prices__value" role="cell">от 1 200 ₽</span>
+                    <span class="prices__term" role="cell">2 часа</span>
+                    <button class="prices__button" type="button" data-modal-open="call">Заказать</button>
+                  </li>
+                  <li class="prices__item" role="row">
+                    <span class="prices__name" role="cell">Ремонт материнской платы</span>
+                    <span class="prices__value" role="cell">от 2 000 ₽</span>
+                    <span class="prices__term" role="cell">от 2 дней</span>
+                    <button class="prices__button" type="button" data-modal-open="call">Заказать</button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
       </main>
+
+      <div class="modal" data-modal="call" aria-hidden="true">
+        <div class="modal__overlay" data-modal-close></div>
+        <section class="modal__window" role="dialog" aria-modal="true" aria-labelledby="call-title">
+          <button class="button modal__close" type="button" data-modal-close aria-label="Закрыть окно">
+            <img src="/src/assets/svg/close.svg" alt="">
+          </button>
+          <h2 class="modal__title" id="call-title">Заказать звонок</h2>
+          <p class="modal__text">Оставьте номер, и мы перезвоним в удобное для вас время.</p>
+          <form class="modal__form">
+            <label class="modal__label">Имя<input class="modal__input" type="text" name="name" placeholder="Ваше имя" required></label>
+            <label class="modal__label">Телефон<input class="modal__input" type="tel" name="phone" placeholder="+7 (___) ___-__-__" required></label>
+            <button class="modal__submit" type="submit">Перезвоните мне</button>
+          </form>
+        </section>
+      </div>
+
+      <div class="modal" data-modal="feedback" aria-hidden="true">
+        <div class="modal__overlay" data-modal-close></div>
+        <section class="modal__window" role="dialog" aria-modal="true" aria-labelledby="feedback-title">
+          <button class="button modal__close" type="button" data-modal-close aria-label="Закрыть окно">
+            <img src="/src/assets/svg/close.svg" alt="">
+          </button>
+          <h2 class="modal__title" id="feedback-title">Обратная связь</h2>
+          <p class="modal__text">Напишите нам, и специалист ответит в течение рабочего дня.</p>
+          <form class="modal__form">
+            <label class="modal__label">Имя<input class="modal__input" type="text" name="name" placeholder="Ваше имя" required></label>
+            <label class="modal__label">Сообщение<textarea class="modal__input modal__input--textarea" name="message" placeholder="Ваш вопрос" required></textarea></label>
+            <button class="modal__submit" type="submit">Отправить</button>
+          </form>
+        </section>
+      </div>
     <script type="module" src="/src/js/main.js"></script>
   </body>
 </html>

@@ -6,6 +6,8 @@
 @use "components/tabs" as *;
 @use "components/slidebar" as *;
 @use "components/brands" as *;
+@use "components/prices" as *;
+@use "components/modal" as *;
 
 * {
   box-sizing: border-box;
@@ -13,6 +15,7 @@
 
 body {
   background: $color-bg-gray;
+  font-family: "TT Lakes", Arial, sans-serif;
 }
 
 .container {
