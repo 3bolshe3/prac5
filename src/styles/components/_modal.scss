@@ -88,3 +88,10 @@
     padding: 24px 16px;
   }
 }
+.modal__input { height: 48px; font-size: 16px; }
+.modal__input--textarea { height: 118px; }
+.modal__window { max-height: 100dvh; overflow-y: auto; }
+.modal__notice { margin: 0; font-size: 14px; color: #7e7e82; }
+.modal__notice span { color: $pink; }
+.modal__submit { justify-self: end; border: 0; border-radius: 20px; background: $pink; color: white; font-weight: 700; font-size: 12px; text-transform: uppercase; cursor: pointer; }
+.modal__submit::after { content: "›"; margin-left: 12px; }

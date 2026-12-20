@@ -7,7 +7,18 @@
 @use "components/slidebar" as *;
 @use "components/brands" as *;
 @use "components/prices" as *;
+@use "components/footer" as *;
 @use "components/modal" as *;
+
+@each $face, $weight in (Regular: 400, Medium: 500, Bold: 700) {
+  @font-face {
+    font-family: "TT Lakes";
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url("../assets/fonts/TTLakes-#{$face}.woff") format("woff");
+  }
+}
 
 * {
   box-sizing: border-box;
@@ -22,4 +33,26 @@ body {
   max-width: $container-width;
   padding: 0 $container-padding;
   margin: 0 auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+body { background: #f8f8f8; }
+@media (min-width: 1440px) {
+  body { max-width: 1440px; margin: auto; padding-left: 320px; position: relative; }
+  .sidebar { left: max(0px, calc((100vw - 1440px) / 2)); transform: none; visibility: visible; }
+  .sidebar__close, .header__brand, .header__contacts, .header__divider { display: none; }
+  .header { position: absolute; right: 32px; top: 24px; width: auto; height: 40px; border: 0; z-index: 1; background: transparent; }
+  .header .container { height: auto; padding: 0; background: transparent; }
+  .header__tools a { width: auto; display: flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; background: transparent; }
+  .header__tools a::before { content: attr(aria-label); white-space: nowrap; }
 }

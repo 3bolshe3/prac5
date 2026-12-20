@@ -1,105 +1,33 @@
-@use "../variables" as *;
-
 .prices {
-  padding: 32px 0 48px;
-
-  &__title {
-    margin: 0 0 16px;
-    color: $color-text;
-    font-size: 24px;
-    line-height: 32px;
-    font-weight: 700;
+  margin: 32px auto 50px;
+  max-width: 1120px;
+  border-top: 1px solid #d9fff5;
+  color: #1b1c21;
+  &__content { padding: 16px; }
+  &__table { width: 100%; border-spacing: 0; font-size: 14px; text-align: left; }
+  &__table th { padding: 16px; color: #7e7e82; font-weight: 500; }
+  &__table td { padding: 16px; background: white; }
+  &__button { color: white; background: #ff3e79; border: 0; border-radius: 20px; height: 32px; width: 119px; font-size: 12px; font-weight: bold; text-transform: uppercase; cursor: pointer; }
+  &__button::after { content: "❯"; margin-left: 12px; }
+  &__note { max-width: 425px; margin: 24px 0 16px; font-size: 14px; line-height: 20px; }
+  &__offer { border: 0; background: none; padding: 0; text-align: left; cursor: pointer; }
+  &__offer span { color: #ff3e79; }
+  @media (width < 768px) {
+    &__slider { margin-right: -16px; }
+    &__table { display: block; }
+    &__table thead { display: none; }
+    &__table tr { display: flex; flex-direction: column; width: 260px; height: 200px; border-radius: 6px; background: white; padding: 16px; justify-content: space-between; }
+    &__table td { background: transparent; padding: 0; }
+    &__table td::before { content: attr(data-label); display: block; color: #7e7e82; margin-bottom: 4px; }
+    &__table td:last-child { position: absolute; right: 16px; bottom: 16px; }
   }
-
-  &__table {
-    overflow: hidden;
-    border-radius: 6px;
-    background: $color-bg;
+  @media (min-width: 768px) {
+    &__content { padding: 16px 24px 0; }
+    &__table .swiper-wrapper { display: table-row-group; }
+    &__table .swiper-slide { display: table-row; }
+    &__table td:last-child { text-align: right; }
+    &__table tr + tr td { border-top: 1px solid #eaeaea; }
+    &__slider .swiper-pagination { display: none; }
   }
-
-  &__header,
-  &__item {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(110px, 1fr) minmax(100px, 1fr) 120px;
-    gap: 16px;
-    align-items: center;
-    padding: 16px 24px;
-  }
-
-  &__header {
-    color: #7e7e82;
-    font-size: 14px;
-  }
-
-  &__list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  &__item {
-    min-height: 64px;
-    border-top: 1px solid #eaeaea;
-    color: $color-text;
-    font-size: 15px;
-  }
-
-  &__value,
-  &__term {
-    color: #7e7e82;
-  }
-
-  &__button,
-  &__submit {
-    border: 0;
-    border-radius: 16px;
-    padding: 9px 16px;
-    color: $color-bg;
-    background: $pink;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-
-    &:hover {
-      opacity: 0.8;
-    }
-  }
-}
-
-@media (max-width: 767px) {
-  .prices {
-    padding: 24px 16px 40px;
-
-    &__title {
-      font-size: 20px;
-    }
-
-    &__header {
-      display: none;
-    }
-
-    &__item {
-      grid-template-columns: 1fr auto;
-      gap: 8px 12px;
-      padding: 16px;
-    }
-
-    &__name {
-      grid-column: 1 / -1;
-      font-weight: 500;
-    }
-
-    &__value,
-    &__term {
-      font-size: 13px;
-    }
-
-    &__button {
-      grid-column: 2;
-      grid-row: 2 / span 2;
-      align-self: center;
-    }
-  }
+  @media (min-width: 1120px) { &__content { padding-inline: 32px; } }
 }

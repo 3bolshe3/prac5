@@ -11,14 +11,16 @@
   width: 320px;
   height: 100vh;
   padding: 32px 24px;
+  overflow-y: auto;
   background: $color-bg;
-  font-family: Arial, Helvetica, sans-serif;
-  box-shadow: 8px 0 40px rgba(28, 28, 60, 0.15);
+  font-family: inherit;
   transform: translateX(-100%);
-  transition: transform 0.3s;
+  visibility: hidden;
+  transition: transform 0.3s, visibility 0.3s;
 
   &--open {
     transform: translateX(0);
+    visibility: visible;
   }
 
   &__top {
@@ -116,6 +118,11 @@
 
   @include mobile {
     width: 100%;
+  }
+
+  @media (max-width: $breakpoint-tablet) {
+    width: 320px;
+    max-width: 100%;
   }
 }
 
